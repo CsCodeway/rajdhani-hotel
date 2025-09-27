@@ -7,6 +7,5 @@ import InstallButton from './InstallButton.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-    <InstallButton />
   </StrictMode>,
 )
