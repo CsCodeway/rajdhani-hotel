@@ -1,0 +1,9 @@
+{
+  "name": "rajdhani-hotel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "build-frontend": "cd frontend && npm install && npm run build"
+  }
+}
