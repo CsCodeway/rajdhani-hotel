@@ -68,8 +68,7 @@
   "protocol_handlers": [
   {
     "protocol": "web+rajdhani",
-    "url": "/?url=%s"
+    "url": "/scanner?url=%s"
   }
 ]
-
 }
