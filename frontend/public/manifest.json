@@ -49,5 +49,18 @@
   "display": "standalone",
   "orientation": "portrait",
   "scope": "/",
-  "start_url": "/index.html"
+  "start_url": "/index.html",
+  "screenshots": [
+    {
+      "src": "/screenshots/welcome.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/screenshots/customer-details.png",
+      "sizes": "720x1280",
+      "type": "image/png"
+    }
+  ]
 }
