@@ -1,4 +1,5 @@
 {
+  "id": "/index.html",
   "name": "Rajdhani Hotel",
   "short_name": "Rajdhani",
   "description": "Official web app of Rajdhani Hotel",
@@ -63,5 +64,8 @@
       "type": "image/png",
       "form_factor": "narrow"
     }
+  ],
+  "protocol_handlers": [
+    { "protocol": "rajdhani", "url": "/scanner?data=%s" }
   ]
 }
