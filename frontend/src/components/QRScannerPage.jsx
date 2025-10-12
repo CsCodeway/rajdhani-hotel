@@ -4,82 +4,48 @@ import { Html5Qrcode } from "html5-qrcode";
 
 const QRScannerPage = () => {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(true);
   const scannerRef = useRef(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const scannerId = "scanner-container";
 
-    if (!scannerRef.current) {
-      scannerRef.current = new Html5Qrcode(scannerId);
-    }
+    if (!scannerRef.current) scannerRef.current = new Html5Qrcode(scannerId);
 
     const html5QrCode = scannerRef.current;
+
+    // Instead of validateQR, do simple parse
     const onScanSuccess = async (decodedText) => {
       try {
-        // Example QR format: rajdhani://table?num=10&token=abc123
-        let tableNumber = null;
-
-        // Try to parse from URL query
-        if (decodedText.includes("num=")) {
-          const urlParams = new URLSearchParams(decodedText.split("?")[1]);
-          tableNumber = urlParams.get("num");
-        } else if (decodedText.includes("table=")) {
-          // Alternative QR format
-          const urlParams = new URLSearchParams(decodedText.split("?")[1]);
-          tableNumber = urlParams.get("table");
-        } else {
-          // Fallback — if QR only contains the number itself
-          tableNumber = decodedText.trim();
-        }
-
-        if (!tableNumber) {
-          alert("Invalid QR code — no table number found!");
+        if (!decodedText.includes("rajdhani://table?num=")) {
+          alert("Invalid QR code!");
           return;
         }
-
-        // Navigate with only the clean table number
-        navigate("/menu", { state: { table: tableNumber }, replace: true });
-
-        await scannerRef.current.stop();
+        const urlParams = new URLSearchParams(decodedText.split("?")[1]);
+        const tableNumber = urlParams.get("num");
+        if (!tableNumber) {
+          alert("Invalid QR code!");
+          return;
+        }
+        // No backend validation, just navigate
+        navigate("/customer-details", { state: { tableNumber }, replace: true });
+        await html5QrCode.stop();
       } catch (error) {
-        console.error("Error parsing QR:", error);
-        alert("Something went wrong reading the QR.");
+        console.error("QR scan error:", error);
+        alert("Something went wrong with QR scanning.");
       }
     };
 
-    const onScanError = (err) => {
-      // ignore common decode errors
-      if (
-        !err.includes("NotFoundException") &&
-        !err.includes("IndexSizeError")
-      ) {
-        console.error("Scanner error:", err);
-      }
+    const onScanError = () => {
+      // ignore minor decode errors
     };
 
     const startScanner = async () => {
       try {
-        try {
-          await html5QrCode.stop();
-        } catch (error) {
-          console.warn("Scanner was not running, skipping stop:", error);
-        }
-
-        try {
-          await html5QrCode.clear();
-        } catch (error) {
-          console.warn("Scanner was not initialized, skipping clear:", error);
-        }
-
         const cameras = await Html5Qrcode.getCameras();
-        if (!cameras || cameras.length === 0) {
-          console.error("No cameras found");
-          return;
-        }
-
+        if (!cameras || cameras.length === 0) return;
         const backCamera =
-          cameras.find((cam) => /back|rear|environment/i.test(cam.label)) ||
+          cameras.find((c) => /back|rear|environment/i.test(c.label)) ||
           cameras[0];
 
         await html5QrCode.start(
@@ -90,11 +56,8 @@ const QRScannerPage = () => {
         );
 
         setLoading(false);
-      } catch (error) {
-        console.error(
-          "Unable to start scanner. Make sure camera permissions are allowed and HTTPS is used.",
-          error
-        );
+      } catch (err) {
+        console.error("Failed to start scanner:", err);
       }
     };
 
@@ -105,14 +68,13 @@ const QRScannerPage = () => {
         (async () => {
           try {
             await scannerRef.current.stop();
-          } catch (error) {
-            console.warn("Scanner was not running, skipping stop:", error);
+          } catch {
+            console.error("Failed to stop scanner");
           }
-
           try {
             await scannerRef.current.clear();
-          } catch (error) {
-            console.warn("Scanner was not initialized, skipping clear:", error);
+          } catch {
+            console.error("Failed to clear scanner");
           }
         })();
       }
@@ -150,14 +112,9 @@ const QRScannerPage = () => {
         <h2>Scan your table QR code</h2>
         {loading && <p>Loading camera...</p>}
       </div>
-      <div
-        id="scanner-container"
-        style={{
-          floag: "left",
-          width: "100%",
-        }}
-      />
+      <div id="scanner-container" style={{ width: "100%" }} />
     </div>
   );
 };
+
 export default QRScannerPage;

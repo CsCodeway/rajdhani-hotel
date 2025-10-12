@@ -28,7 +28,9 @@ const WelcomePage = () => {
               className="btn welcome-btn"
               onClick={() => navigate("/scanner")}
             >
-              <span className="btn-text welcome-btn-text">Start Your Order</span>
+              <span className="btn-text welcome-btn-text">
+                Start Your Order
+              </span>
             </button>
             <div className="welcome-scanner-block">
               <p className="welcome-scanner-text">

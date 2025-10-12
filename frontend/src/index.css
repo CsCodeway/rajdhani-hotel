@@ -217,8 +217,8 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 7.8vmin;
-  padding-bottom: 3vmin;
+  gap: 30px;
+  padding-bottom: 10px;
 }
 .welcome-brand-logo {
   max-width: 31vmin;
@@ -230,8 +230,8 @@ body {
   font-size: 8.8vmin;
 }
 .btn.welcome-btn{
-  max-width: 72vmin;
-  padding: 5vmin;
+  max-width: 270px;
+  padding: 18px;
 }
 .btn-text.welcome-btn-text{
   font-size: 6.2vmin;
