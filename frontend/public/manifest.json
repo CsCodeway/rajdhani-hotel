@@ -55,12 +55,13 @@
       "src": "/screenshots/welcome.png",
       "sizes": "720x1280",
       "type": "image/png",
-      "form_factor": "wide"
+      "form_factor": "narrow"
     },
     {
       "src": "/screenshots/customer-details.png",
       "sizes": "720x1280",
-      "type": "image/png"
+      "type": "image/png",
+      "form_factor": "narrow"
     }
   ]
 }
