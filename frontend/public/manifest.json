@@ -49,8 +49,8 @@
   "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait",
+  "start_url": "/",
   "scope": "/",
-  "start_url": "/index.html",
   "screenshots": [
     {
       "src": "/screenshots/welcome.png",
@@ -66,9 +66,9 @@
     }
   ],
   "protocol_handlers": [
-  {
-    "protocol": "web+rajdhani",
-    "url": "/scanner?url=%s"
-  }
-]
+    {
+      "protocol": "web+rajdhani",
+      "url": "/scanner?url=%s"
+    }
+  ]
 }
